@@ -1,0 +1,10 @@
+{
+  "name": "spun-mcp",
+  "version": "1.0.0",
+  "description": "Search your WhatsApp chats and propose replies a person approves, through the Spun team inbox. Not affiliated with or endorsed by WhatsApp or Meta.",
+  "mcpServers": {
+    "spun": {
+      "httpUrl": "https://api.spun.com/api/mcp"
+    }
+  }
+}

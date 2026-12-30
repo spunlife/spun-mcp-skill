@@ -1,0 +1,25 @@
+{
+  "name": "spun-mcp",
+  "displayName": "Spun MCP",
+  "version": "1.0.0",
+  "description": "Search your WhatsApp chats and propose replies a person approves, through the Spun team inbox. Not affiliated with or endorsed by WhatsApp or Meta.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Which WhatsApp chats are waiting for a reply from me?",
+    "Summarize what my customers asked about this week.",
+    "Draft a reply to the last message from a customer and let me approve it."
+  ],
+  "author": {
+    "name": "Spun Life LLC",
+    "url": "https://spun.com"
+  },
+  "homepage": "https://spun.com/mcp/",
+  "repository": "https://github.com/spunlife/spun-mcp-skill",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "inbox",
+    "crm",
+    "mcp"
+  ]
+}

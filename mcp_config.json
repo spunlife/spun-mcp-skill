@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "spun": {
+      "serverUrl": "https://api.spun.com/api/mcp"
+    }
+  }
+}
