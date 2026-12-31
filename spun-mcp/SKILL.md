@@ -160,6 +160,20 @@ Where the organization's privacy level withholds phone numbers from AI, a chat w
 
 `get_chat_language_settings` and `set_chat_language_settings` take the WhatsApp chat id as `chat_id`, and also accept the `conversation_id` the other tools return.
 
+## Searching inside one chat
+
+To look for something in one chat, pass its `conversation_id` to `search_messages_and_contacts`. To find when something was first said, also pass `order: "oldest"`: the matches then come by sent time, the earliest first. It works only together with `conversation_id`.
+
+- Read `order_applied` in the answer. When it says `best` although you asked for `oldest`, the earliest match may be missing, so do not say when something was first said.
+- When the answer has `chat_search`, it says what was searched: the chat, the date its stored messages start, how many results are shown and whether there are more matches. Its `sentence` is written for the person. Use it as it is, and never say that the whole chat was searched when the sentence does not.
+- Say when something was first said only when `not_checked` is 0, `meaning_cut` is not `true`, `shown_unchecked` is 0 and `coverage` is `complete`. To look further back, search again with `to` set to the day of the first message shown, and repeat while an earlier match comes up. If something is still unchecked then, say so.
+- When `meaning_cut` is `true` (only with `order` `oldest`), the search by meaning reached its limit, so an earlier match may be missing even when `not_checked` is 0.
+- When `meaning_since_date` is set, the search began before that day, and messages from before it were searched by their words only: the search by meaning covers the last 12 months. `more_matches` is then `true` or `null`, never `false`. Do not say that nothing matches or that the first message is the earliest. Search again with `to` set to that day and more `variants`, the words the message may have used, and tell the person that older messages were searched by their words only.
+- Two kinds of messages are found by their words only, at any age, also when `coverage` is `complete`: messages with fewer than 15 letters or digits, and messages this account sent to groups, channels or broadcast lists. Send `variants` when the answer may be in one of them.
+- When `shown_unchecked` is above 0, nobody checked whether that many of the returned messages really match: the letters may stand inside another word, or the message is only near in meaning. Read them before you call them matches.
+- When `not_checked` is above 0, at least that many messages were found by their words or by meaning, but were neither checked nor returned; `more_matches` is then `true`, or `null` for not known. Do not say that nothing matches, and do not say that the first message is the earliest. Search again with a shorter period (`from` / `to`) or a more exact query, or tell the person that some messages were not checked.
+- If `order` is not among the tool's inputs, it is not available on your connection.
+
 ## Hidden numbers
 
 WhatsApp hides the number of some people. Their one-to-one chat has an id that ends in `@lid` and no phone number. (A group member who hides their number is covered under Hidden members above.)
